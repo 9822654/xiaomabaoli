@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="于宝利 & 马彦萱 · 2027年1月2日婚礼邀请函 · 诚挚邀请您见证我们的幸福">
+<!-- 微信分享 -->
+<meta property="og:title" content="于宝利 & 马彦萱 · 婚礼邀请函">
+<meta property="og:description" content="2027年1月2日 · 黑龙江省哈尔滨市尚志市元宝镇鑫峰大酒店 · 诚挚邀您见证">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/map.jpg">
+<meta property="og:site_name" content="婚礼邀请函">
+<!-- 微信专属 -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="于宝利 & 马彦萱 · 婚礼邀请函">
+<meta name="twitter:description" content="2027年1月2日 · 诚挚邀您见证">
+<meta name="twitter:image" content="images/map.jpg">
+<title>于宝利 & 马彦萱 · 婚礼邀请函</title>
+<style>
+  :root{
+    --mint:#A8E6CF;
+    --mint-deep:#6BC5A5;
+    --pink:#FFD3B6;
+    --pink-deep:#FFAAA5;
+    --cream:#FFF8F0;
+    --text:#4A4A4A;
+    --text-light:#8A8A8A;
+    --gold:#C9A27D;
+    --red:#D94F4F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{width:100%;overflow-x:hidden;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif;color:var(--text);background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased;}
+  @font-face{font-family:'Wedding';src:local("STKaiti"),local("KaiTi"),local("楷体");}
+
+  /* ========== 飘落花瓣 ========== */
+  .petals{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden;}
+  .petal{position:absolute;top:-20px;width:14px;height:14px;background:radial-gradient(ellipse at 30% 30%,#FFD3B6,#FFAAA5);border-radius:80% 0 80% 0;opacity:.85;animation:fall linear infinite;}
+  .petal.green{background:radial-gradient(ellipse at 30% 30%,#A8E6CF,#6BC5A5);}
+  .petal.white{background:radial-gradient(ellipse at 30% 30%,#FFF,#FFE8DC);}
+  @keyframes fall{0%{transform:translateY(-10vh) rotate(0deg);opacity:.9;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+
+  /* ========== 封面信封 ========== */
+  .cover{position:fixed;top:0;left:0;width:100%;height:100vh;background:linear-gradient(160deg,#FFF8F0 0%,#FFE8DC 50%,#E8F6EF 100%);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s ease;}
+  .cover.hide{opacity:0;pointer-events:none;}
+  .envelope{width:280px;height:190px;position:relative;cursor:pointer;transition:transform .5s ease;}
+  .envelope:hover{transform:scale(1.03);}
+  .envelope-body{position:absolute;bottom:0;left:0;width:100%;height:150px;background:linear-gradient(135deg,#FFAAA5,#FFD3B6);border-radius:4px;box-shadow:0 10px 40px rgba(201,162,125,.3);}
+  .envelope-flap{position:absolute;top:0;left:0;width:100%;height:120px;background:linear-gradient(135deg,#FFAAA5,#FF8A80);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s cubic-bezier(.4,1.4,.5,1);z-index:2;}
+  .envelope.open .envelope-flap{transform:rotateX(180deg);}
+  .envelope-heart{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;color:#fff;font-size:32px;z-index:3;transition:opacity .4s;}
+  .envelope.open .envelope-heart{opacity:0;}
+  .letter{position:absolute;top:20px;left:15px;right:15px;height:160px;background:#fff;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;box-shadow:0 4px 12px rgba(0,0,0,.08);transition:transform 1s cubic-bezier(.4,1.4,.5,1);}
+  .envelope.open .letter{transform:translateY(-80px);}
+  .letter h2{font-size:18px;color:var(--gold);letter-spacing:4px;margin-bottom:6px;font-family:'Wedding',serif;}
+  .letter .names{font-size:20px;font-weight:600;color:var(--text);letter-spacing:2px;}
+  .letter .date{font-size:12px;color:var(--text-light);margin-top:4px;}
+  .cover-title{margin-top:50px;text-align:center;opacity:0;transform:translateY(20px);transition:all .8s ease .3s;}
+  .cover.show .cover-title{opacity:1;transform:translateY(0);}
+  .cover-title h1{font-size:16px;font-weight:normal;letter-spacing:8px;color:var(--gold);margin-bottom:8px;}
+  .tap-hint{font-size:12px;color:var(--text-light);animation:bounce 2s infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+  /* ========== 主容器 ========== */
+  .main{position:relative;z-index:1;max-width:750px;margin:0 auto;opacity:0;transition:opacity 1.2s ease .2s;padding:0 24px;}
+  .main.show{opacity:1;}
+
+  /* ========== Hero ========== */
+  .hero{position:relative;padding:60px 24px 40px;text-align:center;background:linear-gradient(180deg,#FFF8F0 0%,#FFEFE6 100%);overflow:hidden;}
+  .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:200px;background:radial-gradient(ellipse at center,rgba(255,211,182,.6),transparent 70%);}
+  .hero-decoration{font-size:14px;color:var(--gold);letter-spacing:12px;margin-bottom:16px;}
+  .hero-names{font-size:38px;font-weight:300;letter-spacing:6px;margin-bottom:8px;background:linear-gradient(135deg,#FF8A80,#C9A27D);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:'Wedding',serif;}
+  .hero-names .and{font-size:24px;margin:0 10px;color:var(--pink-deep);-webkit-text-fill-color:var(--pink-deep);}
+  .hero-sub{font-size:13px;color:var(--text-light);letter-spacing:3px;margin-bottom:30px;}
+  .hero-date{display:inline-block;padding:12px 30px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border-radius:30px;box-shadow:0 4px 20px rgba(201,162,125,.15);font-size:14px;color:var(--gold);letter-spacing:3px;}
+  .hero-date .lunar{font-size:11px;color:var(--text-light);margin-top:4px;letter-spacing:1px;}
+  .countdown{display:flex;justify-content:center;gap:14px;margin-top:24px;}
+  .cd-box{width:60px;padding:10px 0;background:rgba(255,255,255,.8);backdrop-filter:blur(6px);border-radius:12px;text-align:center;box-shadow:0 4px 14px rgba(201,162,125,.1);}
+  .cd-num{font-size:24px;font-weight:600;color:var(--pink-deep);font-variant-numeric:tabular-nums;}
+  .cd-unit{font-size:10px;color:var(--text-light);letter-spacing:1px;margin-top:2px;}
+
+  /* ========== 创意：牵手心进度条 ========== */
+  .heartbar{padding:30px 24px;background:linear-gradient(180deg,#FFEFE6 0%,#FFF 100%);text-align:center;position:relative;}
+  .heartbar-label{font-size:11px;color:var(--gold);letter-spacing:4px;margin-bottom:14px;}
+  .heartbar-track{position:relative;height:4px;background:rgba(201,162,125,.15);border-radius:2px;margin:0 auto;max-width:480px;}
+  .heartbar-fill{height:100%;background:linear-gradient(90deg,var(--pink-deep),var(--pink));border-radius:2px;width:85%;animation:fillBar 2s cubic-bezier(.2,.8,.2,1) forwards;}
+  .heartbar-heart{
+    position:absolute;top:50%;left:85%;transform:translate(-50%,-50%);
+    font-size:22px;color:var(--pink-deep);
+    animation:heartbeat 1.4s infinite;
+  }
+  @keyframes fillBar{from{width:0;}to{width:85%;}}
+  @keyframes heartbeat{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.15);}}
+  .heartbar-text{font-size:12px;color:var(--text-light);margin-top:10px;letter-spacing:2px;}
+
+  /* ========== 章节通用 ========== */
+  .section{padding:50px 24px;position:relative;}
+  .section-title{text-align:center;margin-bottom:36px;}
+  .section-title .zh{font-size:22px;font-weight:400;letter-spacing:6px;color:var(--text);font-family:'Wedding',serif;}
+  .section-title .en{font-size:11px;color:var(--gold);letter-spacing:4px;margin-top:6px;text-transform:uppercase;}
+  .section-title .line{width:40px;height:1px;background:var(--gold);margin:14px auto 0;position:relative;}
+  .section-title .line::before,.section-title .line::after{content:"";position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--gold);}
+  .section-title .line::before{left:-15px;}
+  .section-title .line::after{right:-15px;}
+
+  /* ========== 侧边装饰立绘 (飞入 → 中央 → 摇摆) ========== */
+  .side-flyin{
+    position:fixed;z-index:3;pointer-events:none;opacity:0;
+    filter:drop-shadow(0 14px 32px rgba(201,162,125,.25));
+    will-change:transform,opacity;
+  }
+  .side-flyin img{display:block;max-width:100%;height:auto;width:auto;}
+  /* 起始：屏幕外 */
+  .side-flyin.left{top:22vh;left:-40vw;width:min(40vw,260px);transform:translateX(-40vw) rotate(-10deg) scale(.8);}
+  .side-flyin.right{top:38vh;right:-40vw;width:min(40vw,260px);transform:translateX(40vw) rotate(10deg) scale(.8);}
+
+  .side-flyin.left.flyin{animation:flyInLeft 1.8s cubic-bezier(.2,.8,.2,1) forwards;}
+  .side-flyin.right.flyin{animation:flyInRight 1.8s cubic-bezier(.2,.8,.2,1) forwards;}
+  .side-flyin.left.flyin img{animation:swingCenter 3.2s ease-in-out 2.0s infinite;}
+  .side-flyin.right.flyin img{animation:swingCenter 3.2s ease-in-out 2.0s infinite;}
+
+  /* 飞入终点：屏幕正中央 */
+  @keyframes flyInLeft{
+    0%{transform:translateX(-40vw) rotate(-10deg) scale(.8);opacity:0;}
+    60%{transform:translateX(50vw) rotate(4deg) scale(1.08);opacity:1;}
+    80%{transform:translateX(48vw) rotate(-2deg) scale(1);opacity:1;}
+    100%{transform:translateX(50vw) rotate(0deg) scale(.95);opacity:.95;}
+  }
+  @keyframes flyInRight{
+    0%{transform:translateX(40vw) rotate(10deg) scale(.8);opacity:0;}
+    60%{transform:translateX(-50vw) rotate(-4deg) scale(1.08);opacity:1;}
+    80%{transform:translateX(-48vw) rotate(2deg) scale(1);opacity:1;}
+    100%{transform:translateX(-50vw) rotate(0deg) scale(.95);opacity:.95;}
+  }
+
+  /* 两张都停中央后，做相同的轻摇摆 */
+  @keyframes swingCenter{
+    0%,100%{transform:rotate(0deg) translateY(0);}
+    25%{transform:rotate(2deg) translateY(-4px);}
+    50%{transform:rotate(-2deg) translateY(3px);}
+    75%{transform:rotate(1.5deg) translateY(-2px);}
+  }
+
+  /* ========== 照片墙 ========== */
+  .gallery{background:linear-gradient(180deg,#FFF8F0 0%,#FFF 100%);}
+  .gallery-grid{display:flex;flex-direction:column;gap:18px;}
+  .gallery-item{
+    position:relative;border-radius:14px;overflow:hidden;background:#fff;
+    box-shadow:0 4px 20px rgba(201,162,125,.1);
+    transform:translateY(20px);opacity:0;
+    transition:transform .6s ease,opacity .6s ease;
+    display:flex;align-items:center;justify-content:center;
+    padding:10px;
+  }
+  .gallery-item img{
+    max-width:100%;max-height:100%;width:auto;height:auto;
+    object-fit:contain;display:block;margin:auto;
+  }
+  .gallery-item.visible{transform:translateY(0);opacity:1;}
+  .gallery-item.landscape{aspect-ratio:16/10;}
+  .gallery-item.portrait{aspect-ratio:2/3;max-height:460px;align-self:center;width:70%;}
+  .gallery-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .gallery-row .gallery-item.portrait{width:100%;max-height:none;}
+  .gallery-item .caption{
+    position:absolute;bottom:0;left:0;right:0;padding:12px;
+    background:linear-gradient(transparent,rgba(0,0,0,.45));
+    color:#fff;font-size:12px;letter-spacing:1px;
+  }
+
+  /* ========== 婚礼信息卡 ========== */
+  .info{background:#fff;}
+  .info-card{background:linear-gradient(135deg,#FFF8F0,#FFEFE6);border-radius:20px;padding:32px 24px;box-shadow:0 10px 40px rgba(201,162,125,.1);text-align:center;position:relative;overflow:hidden;}
+  .info-card::before{content:"❤";position:absolute;top:16px;right:20px;font-size:60px;color:rgba(255,170,165,.15);}
+  .info-row{margin-bottom:20px;}
+  .info-row:last-child{margin-bottom:0;}
+  .info-label{font-size:11px;color:var(--gold);letter-spacing:4px;margin-bottom:6px;}
+  .info-value{font-size:16px;font-weight:500;color:var(--text);letter-spacing:1px;}
+  .info-value.highlight{font-size:28px;color:var(--pink-deep);font-weight:300;letter-spacing:4px;font-family:'Wedding',serif;}
+  .info-divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto;}
+
+  /* ========== 地图 ========== */
+  .map-section{background:linear-gradient(180deg,#FFF 0%,#F8FBF9 100%);}
+  .map-card{border-radius:20px;overflow:hidden;box-shadow:0 10px 40px rgba(107,197,165,.15);background:#fff;}
+  .map-header{padding:18px 20px;background:linear-gradient(135deg,var(--mint),var(--mint-deep));color:#fff;display:flex;align-items:center;gap:10px;}
+  .map-icon{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .map-title{font-size:15px;font-weight:500;display:block;}
+  .map-sub{font-size:12px;opacity:.85;display:block;margin-top:2px;line-height:1.4;}
+  .map-frame{width:100%;height:auto;display:block;}
+  .map-actions{display:flex;gap:12px;padding:16px;}
+  .map-btn{flex:1;padding:12px;border-radius:12px;border:none;font-size:13px;font-weight:500;letter-spacing:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .2s;}
+  .map-btn:active{transform:scale(.96);}
+  .map-btn.primary{background:linear-gradient(135deg,var(--mint),var(--mint-deep));color:#fff;box-shadow:0 4px 16px rgba(107,197,165,.3);}
+  .map-btn.ghost{background:rgba(107,197,165,.1);color:var(--mint-deep);}
+
+  /* ========== 创意：手写祝福板 ========== */
+  .bless{background:linear-gradient(180deg,#F8FBF9,#FFF8F0);padding-top:50px;}
+  .bless-board{
+    background:#fff;border-radius:20px;padding:24px;
+    box-shadow:0 10px 40px rgba(201,162,125,.12);
+  }
+  .bless-input{
+    width:100%;min-height:80px;border:1px dashed rgba(201,162,125,.5);
+    border-radius:12px;padding:12px;font-size:14px;font-family:'Wedding',serif;
+    color:var(--text);resize:none;background:transparent;
+  }
+  .bless-input:focus{outline:none;border-color:var(--pink-deep);border-style:solid;}
+  .bless-btn{
+    margin-top:12px;padding:10px 24px;border:none;border-radius:20px;
+    background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;
+    font-size:13px;letter-spacing:2px;cursor:pointer;box-shadow:0 4px 14px rgba(255,170,165,.4);
+  }
+  .bless-list{margin-top:18px;}
+  .bless-item{
+    background:linear-gradient(135deg,#FFEFE6,#FFF);border-radius:12px;padding:12px 16px;
+    margin-bottom:10px;font-size:14px;color:var(--text);line-height:1.7;
+    border-left:3px solid var(--pink-deep);
+    animation:blessIn .5s ease;
+  }
+  .bless-item .b-name{font-size:11px;color:var(--gold);letter-spacing:2px;margin-top:4px;}
+  @keyframes blessIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ========== 底部 ========== */
+  .footer{padding:50px 24px 80px;text-align:center;background:linear-gradient(180deg,#FFF8F0,#FFEFE6);}
+  .footer-hearts{font-size:20px;color:var(--pink-deep);margin-bottom:12px;animation:heartbeat 1.6s infinite;}
+  .footer-text{font-size:13px;color:var(--text-light);letter-spacing:3px;margin-bottom:6px;}
+  .footer-sign{font-size:14px;color:var(--gold);letter-spacing:2px;font-family:'Wedding',serif;}
+  .reward-btn{display:inline-flex;align-items:center;gap:6px;margin-top:20px;padding:10px 24px;border-radius:30px;background:linear-gradient(135deg,#FFD3B6,#FFAAA5);color:#fff;font-size:13px;font-weight:500;letter-spacing:2px;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(255,170,165,.35);transition:transform .2s;}
+  .reward-btn:active{transform:scale(.96);}
+  .reward-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+  .reward-modal.show{opacity:1;pointer-events:auto;}
+  .reward-box{background:#fff;border-radius:20px;padding:24px;text-align:center;transform:scale(.85);transition:transform .3s;max-width:85vw;}
+  .reward-modal.show .reward-box{transform:scale(1);}
+  .reward-box img{width:260px;height:260px;object-fit:cover;border-radius:12px;display:block;margin:0 auto;}
+  .reward-tip{margin-top:14px;font-size:13px;color:#8A8A8A;letter-spacing:2px;}
+  .reward-close{margin-top:16px;padding:8px 28px;border-radius:20px;background:#FFF0EC;border:none;color:#D94F4F;font-size:13px;cursor:pointer;letter-spacing:2px;}
+
+  /* 预览 */
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+  .lightbox.show{opacity:1;pointer-events:auto;}
+  .lightbox img{max-width:95%;max-height:90vh;border-radius:8px;}
+  .lightbox-close{position:absolute;top:20px;right:20px;color:#fff;font-size:28px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);border:none;cursor:pointer;}
+
+  /* 淡入 */
+  .fade-in{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}
+  .fade-in.visible{opacity:1;transform:translateY(0);}
+
+  /* ========== 背景音乐按钮 ========== */
+  .bgm-btn{position:fixed;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);box-shadow:0 2px 12px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;z-index:999;border:none;cursor:pointer;font-size:18px;transition:transform .3s;}
+  .bgm-btn.playing{animation:spin 4s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+
+<audio id="bgm" loop preload="auto" src="music/bgm.mp3"></audio>
+<button class="bgm-btn" id="bgmBtn" onclick="toggleBgm()">🎵</button>
+
+<div class="petals" id="petals"></div>
+
+<!-- 封面信封 -->
+<div class="cover" id="cover">
+  <div class="envelope" id="envelope">
+    <div class="envelope-body"></div>
+    <div class="letter">
+      <h2>INVITATION</h2>
+      <div class="names">于宝利 &amp; 马彦萱</div>
+      <div class="date">2027 · 01 · 02</div>
+    </div>
+    <div class="envelope-flap"></div>
+    <div class="envelope-heart">❤</div>
+  </div>
+  <div class="cover-title">
+    <h1>婚礼邀请函</h1>
+    <div class="tap-hint">轻触信封 · 开启我们的故事 ↓</div>
+  </div>
+</div>
+
+<div class="main" id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-decoration">❀ WEDDING ❀</div>
+    <div class="hero-names">于宝利<span class="and">&amp;</span>马彦萱</div>
+    <div class="hero-sub">将幸福延续 · 让爱有归处</div>
+    <div class="hero-date">
+      <div>2027 年 1 月 2 日</div>
+      <div class="lunar">农历十一月廿五日 · 星期六</div>
+    </div>
+    <div class="countdown" id="countdown">
+      <div class="cd-box"><div class="cd-num" id="cd-d">--</div><div class="cd-unit">天</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-h">--</div><div class="cd-unit">时</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-m">--</div><div class="cd-unit">分</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-s">--</div><div class="cd-unit">秒</div></div>
+    </div>
+  </section>
+
+  <!-- 牵手心进度条（创意） -->
+  <section class="heartbar">
+    <div class="heartbar-label">TO OUR WEDDING DAY</div>
+    <div class="heartbar-track">
+      <div class="heartbar-fill"></div>
+      <div class="heartbar-heart">❤</div>
+    </div>
+    <div class="heartbar-text">从牵手那一天 · 奔向属于我们的幸福</div>
+  </section>
+
+  <!-- 照片墙 -->
+  <section class="section gallery">
+    <div class="section-title fade-in">
+      <div class="zh">时光印记</div>
+      <div class="en">MEMORIES</div>
+      <div class="line"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item landscape fade-in"><img src="images/new_1.jpg" alt=""></div>
+      <div class="gallery-row">
+        <div class="gallery-item portrait fade-in"><img src="images/new_2.jpg" alt=""></div>
+        <div class="gallery-item portrait fade-in"><img src="images/new_3.jpg" alt=""></div>
+      </div>
+      <div class="gallery-item landscape fade-in"><img src="images/new_4.jpg" alt=""></div>
+      <div class="gallery-row">
+        <div class="gallery-item portrait fade-in"><img src="images/new_5.jpg" alt=""></div>
+        <div class="gallery-item portrait fade-in"><img src="images/new_6.jpg" alt=""></div>
+      </div>
+      <div class="gallery-item landscape fade-in"><img src="images/new_7.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <!-- 婚礼信息 -->
+  <section class="section info">
+    <div class="section-title fade-in">
+      <div class="zh">诚挚邀约</div>
+      <div class="en">INVITATION</div>
+      <div class="line"></div>
+    </div>
+    <div class="info-card fade-in">
+      <div class="info-row"><div class="info-label">新 人</div><div class="info-value">于宝利 &amp; 马彦萱</div></div>
+      <div class="info-divider"></div>
+      <div class="info-row">
+        <div class="info-label">婚 礼 日 期</div>
+        <div class="info-value highlight">2027 · 01 · 02</div>
+        <div class="info-value" style="font-size:13px;color:var(--text-light);margin-top:4px;">星期六 · 农历十一月廿五日</div>
+      </div>
+      <div class="info-divider"></div>
+      <div class="info-row"><div class="info-label">婚 礼 地 点</div><div class="info-value">鑫峰大酒店</div><div class="info-value" style="font-size:13px;color:var(--text-light);margin-top:4px;">黑龙江省哈尔滨市尚志市元宝镇</div></div>
+    </div>
+  </section>
+
+  <!-- 地图 -->
+  <section class="section map-section">
+    <div class="section-title fade-in">
+      <div class="zh">婚礼地点</div>
+      <div class="en">LOCATION</div>
+      <div class="line"></div>
+    </div>
+    <div class="map-card fade-in">
+      <div class="map-header">
+        <div class="map-icon">📍</div>
+        <div>
+          <div class="map-title">鑫峰大酒店</div>
+          <div class="map-sub">黑龙江省哈尔滨市尚志市元宝镇元宝村</div>
+        </div>
+      </div>
+      <img class="map-frame" id="mapFrame" src="images/map.jpg" alt="婚礼地点地图">
+      <div class="map-actions">
+        <button class="map-btn primary" onclick="openNavigation()">🧭 一键导航</button>
+        <button class="map-btn ghost" onclick="copyAddress()">📋 复制地址</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 创意：手写祝福板 -->
+  <section class="section bless">
+    <div class="section-title fade-in">
+      <div class="zh">写下祝福</div>
+      <div class="en">YOUR BLESSING</div>
+      <div class="line"></div>
+    </div>
+    <div class="bless-board fade-in">
+      <textarea class="bless-input" id="blessText" placeholder="愿你们永结同心 · 百年好合..."></textarea>
+      <button class="bless-btn" onclick="addBless()">✎ 留一句话</button>
+      <div class="bless-list" id="blessList">
+        <div class="bless-item">于千万人之中遇见你所要遇见的人，于千万年之中，时间的无涯的荒野里，没有早一步，也没有晚一步，刚巧赶上了。<div class="b-name">—— 张爱玲</div></div>
+        <div class="bless-item">愿你们往后的每一个春夏秋冬，都能牵着手一起走过。<div class="b-name">—— 新郎新娘</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+  <section class="footer">
+    <div class="footer-hearts">❤ ❤ ❤</div>
+    <div class="footer-text">期待您的到来 · 见证我们的幸福</div>
+    <div class="footer-sign">于宝利 &amp; 马彦萱 · 敬邀</div>
+    <button class="reward-btn" onclick="openReward()">🎁 赞赏一下</button>
+  </section>
+
+</div>
+
+<!-- 赞赏弹窗 -->
+<div class="reward-modal" id="rewardModal" onclick="if(event.target===this)closeReward()">
+  <div class="reward-box">
+    <img src="images/reward.jpg" alt="收款码">
+    <div class="reward-tip">扫码送上祝福 · 量力而行 ❤</div>
+    <button class="reward-close" onclick="closeReward()">关闭</button>
+  </div>
+</div>
+
+<!-- 侧边装饰立绘 - 滚动触发飞入 -->
+<div class="side-flyin left" id="flyinLeft"><img src="images/flyin_left.png?v=6" alt=""></div>
+<div class="side-flyin right" id="flyinRight"><img src="images/flyin_right.png?v=6" alt=""></div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+/* ========== 飘落花瓣 ========== */
+(function(){
+  const c = document.getElementById('petals');
+  for(let i=0;i<30;i++){
+    const p = document.createElement('div');
+    const col = ['','green','white'][Math.floor(Math.random()*3)];
+    p.className = 'petal ' + col;
+    p.style.left = Math.random()*100 + '%';
+    p.style.animationDuration = (8 + Math.random()*10) + 's';
+    p.style.animationDelay = (-Math.random()*15) + 's';
+    p.style.width = p.style.height = (10 + Math.random()*10) + 'px';
+    c.appendChild(p);
+  }
+})();
+
+/* ========== 信封 ========== */
+const cover = document.getElementById('cover');
+const main = document.getElementById('main');
+document.getElementById('envelope').addEventListener('click', openEnvelope);
+cover.addEventListener('click', (e)=>{ if(e.target === cover) openEnvelope(); });
+let opened = false;
+function openEnvelope(){
+  if(opened) return; opened = true;
+  cover.classList.add('show');
+  document.getElementById('envelope').classList.add('open');
+  setTimeout(()=>{ cover.classList.add('hide'); main.classList.add('show'); cover.style.display='none'; }, 1800);
+  // 播放背景音乐
+  const bgm = document.getElementById('bgm');
+  bgm.volume = 0.6;
+  bgm.play().then(()=>{ document.getElementById('bgmBtn').classList.add('playing'); }).catch(()=>{});
+}
+
+function toggleBgm(){
+  const bgm = document.getElementById('bgm');
+  const btn = document.getElementById('bgmBtn');
+  if(bgm.paused){ bgm.play(); btn.classList.add('playing'); }
+  else{ bgm.pause(); btn.classList.remove('playing'); }
+}
+setTimeout(()=>cover.classList.add('show'), 800);
+
+/* ========== 倒计时 ========== */
+(function(){
+  const target = new Date('2027-01-02T12:00:00+08:00').getTime();
+  const d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),m=document.getElementById('cd-m'),s=document.getElementById('cd-s');
+  function tick(){
+    let diff = Math.max(0, target - Date.now());
+    const days = Math.floor(diff/86400000); diff -= days*86400000;
+    const hh = Math.floor(diff/3600000); diff -= hh*3600000;
+    const mm = Math.floor(diff/60000); diff -= mm*60000;
+    const ss = Math.floor(diff/1000);
+    d.textContent = String(days).padStart(2,'0');
+    h.textContent = String(hh).padStart(2,'0');
+    m.textContent = String(mm).padStart(2,'0');
+    s.textContent = String(ss).padStart(2,'0');
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* ========== 滚动淡入 ========== */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+},{threshold:.15});
+document.querySelectorAll('.fade-in,.gallery-item,.spotlight-item').forEach(el=>io.observe(el));
+
+/* ========== 照片预览 ========== */
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
+document.querySelectorAll('.gallery-item img').forEach(img=>{
+  img.addEventListener('click', (ev)=>{ ev.stopPropagation(); lbImg.src = img.src.replace(/\?v=\d+/,''); lb.classList.add('show'); });
+});
+lb.addEventListener('click', ()=>lb.classList.remove('show'));
+
+/* ========== 侧边立绘 滚动触发 ========== */
+(function(){
+  const left = document.getElementById('flyinLeft');
+  const right = document.getElementById('flyinRight');
+  const gallery = document.querySelector('.gallery');
+  let triggered = false;
+
+  function onScroll(){
+    if(!triggered && gallery){
+      const rect = gallery.getBoundingClientRect();
+      if(rect.top < window.innerHeight * 0.9){
+        triggered = true;
+        left.classList.add('flyin');
+        setTimeout(()=> right.classList.add('flyin'), 250);
+      }
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+})();
+
+/* ========== 导航 ========== */
+function openNavigation(){
+  const lat=45.258,lng=128.282,name=encodeURIComponent('鑫峰大酒店(尚志市元宝镇)');
+  const aw=`https://uri.amap.com/navigation?to=${lng},${lat},${name}&mode=car&policy=1&src=wedding&coordinate=gaode`;
+  const ua = navigator.userAgent;
+  if(/iPhone|iPad|iPod/.test(ua)){
+    location.href=`iosamap://path?sourceApplication=wedding&dname=${name}&dlat=${lat}&dlon=${lng}&dev=0&t=0`;
+    setTimeout(()=>location.href=aw,2000);
+  } else {
+    location.href=`androidamap://path?sourceApplication=wedding&dname=${name}&dlat=${lat}&dlon=${lng}&dev=0&t=0`;
+    setTimeout(()=>location.href=aw,2000);
+  }
+}
+function copyAddress(){
+  const a='鑫峰大酒店 · 黑龙江省哈尔滨市尚志市元宝镇';
+  if(navigator.clipboard){navigator.clipboard.writeText(a).then(()=>toast('地址已复制 ✓'));}
+  else{const t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('地址已复制 ✓');}
+}
+function toast(msg){
+  const t=document.createElement('div');t.textContent=msg;
+  Object.assign(t.style,{position:'fixed',top:'40%',left:'50%',transform:'translate(-50%,-50%)',background:'rgba(0,0,0,.75)',color:'#fff',padding:'10px 24px',borderRadius:'24px',fontSize:'14px',zIndex:9999,transition:'opacity .3s'});
+  document.body.appendChild(t);setTimeout(()=>t.style.opacity=0,1200);setTimeout(()=>t.remove(),1600);
+}
+
+/* ========== 手写祝福 ========== */
+const BLESS_KEY = 'wedding_blessings';
+function loadBlessings(){
+  try{ return JSON.parse(localStorage.getItem(BLESS_KEY)||'[]'); }catch(e){ return []; }
+}
+function saveBlessings(list){ localStorage.setItem(BLESS_KEY, JSON.stringify(list)); }
+function addBless(){
+  const t = document.getElementById('blessText').value.trim();
+  if(!t){ toast('写一句再送吧~'); return; }
+  const list = loadBlessings();
+  list.unshift({ text: t, time: Date.now() });
+  saveBlessings(list.slice(0, 30));
+  document.getElementById('blessText').value = '';
+  renderBlessings();
+}
+function renderBlessings(){
+  const list = loadBlessings();
+  const box = document.getElementById('blessList');
+  // 保留内置2条，用户写的 prepend 到前面
+  const builtin = box.querySelectorAll('.bless-item');
+  const startHTML = '<div class="bless-item">于千万人之中遇见你所要遇见的人，于千万年之中，时间的无涯的荒野里，没有早一步，也没有晚一步，刚巧赶上了。<div class="b-name">—— 张爱玲</div></div><div class="bless-item">愿你们往后的每一个春夏秋冬，都能牵着手一起走过。<div class="b-name">—— 新郎新娘</div></div>';
+  let userHTML = list.map(b => `<div class="bless-item">${escapeHtml(b.text)}<div class="b-name">—— 来自亲友 · ${formatTime(b.time)}</div></div>`).join('');
+  box.innerHTML = userHTML + startHTML;
+}
+function escapeHtml(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function formatTime(ts){
+  const d = new Date(ts);
+  return `${d.getMonth()+1}月${d.getDate()}日`;
+}
+renderBlessings();
+
+/* ========== 赞赏弹窗 ========== */
+function openReward(){ document.getElementById('rewardModal').classList.add('show'); }
+function closeReward(){ document.getElementById('rewardModal').classList.remove('show'); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeReward(); });
+</script>
+</body>
+</html>
